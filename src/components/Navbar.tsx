@@ -2,14 +2,19 @@ import { useEffect, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { PORTFOLIO_IDENTITY } from '../data/portfolioData';
 
+interface NavbarProps {
+  onNavigateSection: (href: string) => void;
+}
+
 const NAV_ITEMS = [
   { label: 'Services', href: '#services' },
+  { label: 'Stack', href: '#stack' },
   { label: 'Work', href: '#work' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];
 
-export function Navbar() {
+export function Navbar({ onNavigateSection }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [copiedInMenu, setCopiedInMenu] = useState(false);
@@ -43,10 +48,7 @@ export function Navbar() {
 
   const handleLinkClick = (href: string) => {
     setMobileOpen(false);
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
+    onNavigateSection(href);
   };
 
   const handleCopyEmail = async () => {

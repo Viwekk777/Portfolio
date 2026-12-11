@@ -1,4 +1,4 @@
-import { CORE_STACK, PORTFOLIO_IDENTITY } from '../data/portfolioData';
+import { PORTFOLIO_IDENTITY, PROFILE_PHOTO } from '../data/portfolioData';
 
 interface AboutSectionProps {
   onStartProject: () => void;
@@ -12,8 +12,8 @@ export function AboutSection({ onStartProject }: AboutSectionProps) {
       className="relative z-10 border-t border-white/10 bg-[#070709]/92 backdrop-blur-sm px-6 py-24 sm:px-10 lg:py-32"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
-          <div className="lg:col-span-7">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div className="lg:col-span-7 min-w-0">
             <p className="text-xs tracking-wider text-white/55">About Me</p>
             <h2
               id="about-heading"
@@ -34,6 +34,37 @@ export function AboutSection({ onStartProject }: AboutSectionProps) {
               </p>
             </div>
 
+            <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+              <p className="text-xs tracking-wider text-white/55">
+                Working Approach &amp; Direct Contact
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-white/75">
+                Every project is handled directly—from initial planning and responsive layout design to WordPress, WooCommerce, or custom PHP implementation and SEO readiness—so nothing gets lost between handoffs.
+              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-4 text-xs text-white/65">
+                <span>
+                  Website:{' '}
+                  <a
+                    href={`https://${PORTFOLIO_IDENTITY.brand}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white/90 underline underline-offset-4 decoration-white/30 hover:decoration-white"
+                  >
+                    {PORTFOLIO_IDENTITY.brand}
+                  </a>
+                </span>
+                <span>
+                  Email:{' '}
+                  <a
+                    href={`mailto:${PORTFOLIO_IDENTITY.email}`}
+                    className="text-white/90 underline underline-offset-4 decoration-white/30 hover:decoration-white"
+                  >
+                    {PORTFOLIO_IDENTITY.email}
+                  </a>
+                </span>
+              </div>
+            </div>
+
             <div className="mt-8">
               <button
                 type="button"
@@ -45,51 +76,20 @@ export function AboutSection({ onStartProject }: AboutSectionProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8">
-            <p className="text-xs tracking-wider text-white/55">
-              Working Approach
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-white/75">
-              Every project is handled directly—from initial planning and responsive layout design to WordPress, WooCommerce, or custom PHP implementation and SEO readiness—so nothing gets lost between handoffs.
-            </p>
-          </div>
-        </div>
-
-        {/* Animated Tech Stack moving Left to Right and back */}
-        <div className="mt-16 border-t border-b border-white/10 py-8">
-          <div className="mb-5 flex items-center justify-between gap-4">
-            <h3 className="text-xs tracking-wider text-white/55">
-              Tech Stack &amp; Capabilities
-            </h3>
-            <span className="text-xs text-white/40">
-              WordPress · WooCommerce · Custom PHP · SEO
-            </span>
-          </div>
-
-          <div
-            className="stack-viewport w-full overflow-hidden py-2"
-            aria-label="Core technologies and disciplines"
-          >
-            <ul className="stack-track flex items-center gap-6 sm:gap-9">
-              {CORE_STACK.map((tech, index) => (
-                <li
-                  key={tech}
-                  className="flex items-center gap-6 sm:gap-9 whitespace-nowrap shrink-0"
-                >
-                  <span className="font-heading text-xl tracking-[-0.01em] text-white/90 sm:text-2xl">
-                    {tech}
-                  </span>
-                  {index < CORE_STACK.length - 1 && (
-                    <span
-                      className="text-sm text-white/30"
-                      aria-hidden="true"
-                    >
-                      ·
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
+          <div className="lg:col-span-5 min-w-0">
+            <figure className="mx-auto max-w-md overflow-hidden rounded-2xl border border-white/12 bg-[#0d0e13]">
+              <div className="aspect-[3/4] w-full overflow-hidden">
+                <img
+                  src={PROFILE_PHOTO.src}
+                  alt={PROFILE_PHOTO.alt}
+                  width={PROFILE_PHOTO.width}
+                  height={PROFILE_PHOTO.height}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+            </figure>
           </div>
         </div>
       </div>

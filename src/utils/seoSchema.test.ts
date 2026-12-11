@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildPortfolioJsonLd, SEO_CONFIG } from './seoSchema';
-import { SELECTED_PROJECTS, SERVICES_LIST } from '../data/portfolioData';
+import { PORTFOLIO_IDENTITY, SELECTED_PROJECTS, SERVICES_LIST } from '../data/portfolioData';
 
 test('SEO title and meta description follow recommended search snippet lengths', () => {
   assert.ok(
@@ -13,6 +13,10 @@ test('SEO title and meta description follow recommended search snippet lengths',
   assert.ok(
     SEO_CONFIG.description.length >= 120 && SEO_CONFIG.description.length <= 160,
     `Expected description length 120..160, got ${SEO_CONFIG.description.length}`
+  );
+  assert.ok(
+    !PORTFOLIO_IDENTITY.roleSummary.toLowerCase().includes('woocommerce'),
+    'Hero roleSummary must not contain WooCommerce'
   );
 });
 
@@ -25,6 +29,7 @@ test('Structured JSON-LD graph stays aligned with portfolio services and project
     itemListElement: Array<{ item: { url: string } }>;
   };
 
+  assert.equal(SERVICES_LIST.length, 9);
   assert.equal(
     serviceNode.hasOfferCatalog.itemListElement.length,
     SERVICES_LIST.length
@@ -46,5 +51,9 @@ test('index.html embeds matching canonical, OpenGraph, and JSON-LD schema', () =
   assert.ok(html.includes('property="og:site_name" content="bibeklamsal.tech"'));
   assert.ok(html.includes('name="twitter:title"'));
   assert.ok(html.includes('type="application/ld+json"'));
-  assert.ok(html.includes('3D & Interactive Web Design'));
+  assert.ok(html.includes('WordPress Developer | Web Designer | SEO & GEO Specialist'));
+  assert.ok(html.includes('3D Design &amp; Interactive Web Visuals') || html.includes('3D Design & Interactive Web Visuals'));
+  assert.ok(html.includes('Hostinger'));
+  assert.ok(html.includes('Cloudflare'));
+  assert.ok(!html.includes('InfinityFree'));
 });

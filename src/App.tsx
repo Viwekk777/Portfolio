@@ -1,35 +1,109 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
-import { ProcessSection } from './components/ProcessSection';
-import { ProjectModal } from './components/ProjectModal';
+import { ProjectCaseStudyPage } from './components/ProjectCaseStudyPage';
 import { ServicesSection } from './components/ServicesSection';
+import { TechStackSection } from './components/TechStackSection';
 import { VideoBackdrop } from './components/VideoBackdrop';
 import { WorkSection } from './components/WorkSection';
 import { PortfolioProject, SERVICES_LIST } from './data/portfolioData';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
+import {
+  buildCaseStudyHash,
+  findProjectBySlug,
+  getDocumentTitleForView,
+  parseCaseStudySlug,
+} from './utils/caseStudyRouting';
 
 export default function App() {
   const prefersReducedMotion = usePrefersReducedMotion();
-  const [activeProject, setActiveProject] = useState<PortfolioProject | null>(
-    null
-  );
+  const [activeCaseStudy, setActiveCaseStudy] =
+    useState<PortfolioProject | null>(() => {
+      if (typeof window === 'undefined') return null;
+      return findProjectBySlug(parseCaseStudySlug(window.location.hash));
+    });
   const [selectedService, setSelectedService] = useState<string>(
     SERVICES_LIST[0].title
   );
 
-  const handleInquireService = (serviceTitle: string) => {
-    setSelectedService(serviceTitle);
-    const contactEl = document.querySelector('#contact');
-    if (contactEl) {
-      contactEl.scrollIntoView({
+  useEffect(() => {
+    const syncFromHash = () => {
+      const slug = parseCaseStudySlug(window.location.hash);
+      setActiveCaseStudy(findProjectBySlug(slug));
+    };
+
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
+  }, []);
+
+  useEffect(() => {
+    document.title = getDocumentTitleForView(activeCaseStudy);
+  }, [activeCaseStudy]);
+
+  const scrollToAnchor = useCallback(
+    (href: string) => {
+      requestAnimationFrame(() => {
+        const el = document.querySelector(href);
+        if (el) {
+          el.scrollIntoView({
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          });
+        }
+      });
+    },
+    [prefersReducedMotion]
+  );
+
+  const handleNavigateSection = useCallback(
+    (href: string) => {
+      if (activeCaseStudy) {
+        setActiveCaseStudy(null);
+        window.history.pushState(null, '', href === '#hero' ? '#' : href);
+        setTimeout(() => scrollToAnchor(href), 40);
+      } else {
+        scrollToAnchor(href);
+      }
+    },
+    [activeCaseStudy, scrollToAnchor]
+  );
+
+  const handleOpenCaseStudy = useCallback(
+    (project: PortfolioProject) => {
+      const nextHash = buildCaseStudyHash(project.id);
+      if (window.location.hash !== nextHash) {
+        window.history.pushState(null, '', nextHash);
+      }
+      setActiveCaseStudy(project);
+      window.scrollTo({
+        top: 0,
         behavior: prefersReducedMotion ? 'auto' : 'smooth',
       });
-    }
-  };
+    },
+    [prefersReducedMotion]
+  );
+
+  const handleBackToHomepage = useCallback(() => {
+    setActiveCaseStudy(null);
+    window.history.pushState(null, '', '#work');
+    setTimeout(() => scrollToAnchor('#work'), 40);
+  }, [scrollToAnchor]);
+
+  const handleInquireService = useCallback(
+    (serviceTitle: string) => {
+      setSelectedService(serviceTitle);
+      if (activeCaseStudy) {
+        setActiveCaseStudy(null);
+        window.history.pushState(null, '', '#contact');
+        setTimeout(() => scrollToAnchor('#contact'), 40);
+      } else {
+        scrollToAnchor('#contact');
+      }
+    },
+    [activeCaseStudy, scrollToAnchor]
+  );
 
   return (
     <div className="relative min-h-screen bg-[#070709] text-[#f4f4f5]">
@@ -40,29 +114,35 @@ export default function App() {
         Skip to main content
       </a>
       <VideoBackdrop />
-      <Navbar />
+      <Navbar onNavigateSection={handleNavigateSection} />
 
       <main id="main-content">
-        <Hero />
-        <ServicesSection onSelectService={handleInquireService} />
-        <WorkSection
-          onSelectProject={(project) => setActiveProject(project)}
-          onInquireService={handleInquireService}
-        />
-        <AboutSection
-          onStartProject={() => handleInquireService(SERVICES_LIST[0].title)}
-        />
-        <ProcessSection />
-        <ContactSection selectedService={selectedService} />
+        {activeCaseStudy ? (
+          <ProjectCaseStudyPage
+            project={activeCaseStudy}
+            onBackHome={handleBackToHomepage}
+            onInquireService={handleInquireService}
+          />
+        ) : (
+          <>
+            <Hero />
+            <ServicesSection onSelectService={handleInquireService} />
+            <TechStackSection />
+            <WorkSection
+              onOpenCaseStudy={handleOpenCaseStudy}
+              onInquireService={handleInquireService}
+            />
+            <AboutSection
+              onStartProject={() =>
+                handleInquireService(SERVICES_LIST[0].title)
+              }
+            />
+            <ContactSection selectedService={selectedService} />
+          </>
+        )}
       </main>
 
-      <Footer />
-
-      <ProjectModal
-        project={activeProject}
-        onClose={() => setActiveProject(null)}
-        onInquireService={handleInquireService}
-      />
+      <Footer onNavigateSection={handleNavigateSection} />
     </div>
   );
 }

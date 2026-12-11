@@ -1,7 +1,16 @@
 import { PORTFOLIO_IDENTITY } from '../data/portfolioData';
 
-export function Footer() {
+interface FooterProps {
+  onNavigateSection: (href: string) => void;
+}
+
+export function Footer({ onNavigateSection }: FooterProps) {
   const year = new Date().getFullYear();
+
+  const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    onNavigateSection(href);
+  };
 
   return (
     <footer className="relative z-10 border-t border-white/10 bg-[#070709] px-6 py-10 sm:px-10">
@@ -11,21 +20,44 @@ export function Footer() {
             {PORTFOLIO_IDENTITY.brand}
           </p>
           <p className="mt-1 text-xs text-white/50">
-            &copy; {year} {PORTFOLIO_IDENTITY.name}. WordPress, WooCommerce, Web Design &amp; SEO.
+            &copy; {year} {PORTFOLIO_IDENTITY.name}. {PORTFOLIO_IDENTITY.roleSummary}.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-6 text-xs text-white/65">
-          <a href="#services" className="hover:text-white transition-colors">
+          <a
+            href="#services"
+            onClick={(e) => handleNav(e, '#services')}
+            className="hover:text-white transition-colors"
+          >
             Services
           </a>
-          <a href="#work" className="hover:text-white transition-colors">
+          <a
+            href="#stack"
+            onClick={(e) => handleNav(e, '#stack')}
+            className="hover:text-white transition-colors"
+          >
+            Stack
+          </a>
+          <a
+            href="#work"
+            onClick={(e) => handleNav(e, '#work')}
+            className="hover:text-white transition-colors"
+          >
             Work
           </a>
-          <a href="#about" className="hover:text-white transition-colors">
+          <a
+            href="#about"
+            onClick={(e) => handleNav(e, '#about')}
+            className="hover:text-white transition-colors"
+          >
             About
           </a>
-          <a href="#contact" className="hover:text-white transition-colors">
+          <a
+            href="#contact"
+            onClick={(e) => handleNav(e, '#contact')}
+            className="hover:text-white transition-colors"
+          >
             Contact
           </a>
           <a

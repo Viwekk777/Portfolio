@@ -1,16 +1,16 @@
 import {
-  CORE_STACK,
+  CORE_STACK_KEYWORDS,
   PORTFOLIO_IDENTITY,
   SELECTED_PROJECTS,
   SERVICES_LIST,
 } from '../data/portfolioData';
 
 export const SEO_CONFIG = {
-  title: 'Bibek Lamsal — WordPress, WooCommerce & SEO Developer',
+  title: 'Bibek Lamsal — WordPress, Web Design & SEO Specialist',
   description:
-    'Hire Bibek Lamsal, freelance WordPress & WooCommerce developer, 3D web designer, and technical SEO & GEO specialist building fast websites.',
+    'Bibek Lamsal builds WordPress websites, WooCommerce stores, SEO & GEO foundations, performance & security improvements, and custom PHP apps.',
   canonicalUrl: 'https://bibeklamsal.tech/',
-  ogImagePath: '/src/assets/images/nova_ecommerce_showcase_1796845414160.jpg',
+  ogImagePath: '/images/nova/nova_home_desktop.webp',
 } as const;
 
 export function buildPortfolioJsonLd() {
@@ -23,8 +23,8 @@ export function buildPortfolioJsonLd() {
         name: PORTFOLIO_IDENTITY.name,
         url: SEO_CONFIG.canonicalUrl,
         email: `mailto:${PORTFOLIO_IDENTITY.email}`,
-        jobTitle: 'Freelance WordPress, WooCommerce & SEO Web Developer',
-        knowsAbout: CORE_STACK,
+        jobTitle: PORTFOLIO_IDENTITY.roleSummary,
+        knowsAbout: CORE_STACK_KEYWORDS,
       },
       {
         '@type': 'ProfessionalService',

@@ -10,8 +10,8 @@ interface HeroCta {
 }
 
 const HERO_CTAS: HeroCta[] = [
+  { label: 'Explore Services', href: '#services' },
   { label: 'View My Work', href: '#work' },
-  { label: 'Explore My Services', href: '#services' },
   { label: 'About Me', href: '#about' },
   { label: "Let's Work Together", href: '#contact' },
 ];
@@ -23,8 +23,8 @@ export function Hero() {
   const { displayedText, isComplete } = useTypewriter(
     PORTFOLIO_IDENTITY.typewriterHeadline,
     {
-      speed: 38,
-      delay: 600,
+      speed: 34,
+      delay: 500,
       disabled: prefersReducedMotion,
     }
   );
@@ -35,7 +35,6 @@ export function Hero() {
       setEmailCopied(true);
       setTimeout(() => setEmailCopied(false), 2200);
     } catch {
-      // Fallback: open mailto if clipboard permission is blocked
       window.location.href = `mailto:${PORTFOLIO_IDENTITY.email}`;
     }
   };
@@ -60,21 +59,21 @@ export function Hero() {
             <p className="text-[14px] leading-relaxed text-white/90 sm:text-[15px]">
               Hello, I&apos;m {PORTFOLIO_IDENTITY.name},
               <br />
-              Building digital experiences for businesses.
+              {PORTFOLIO_IDENTITY.roleSummary}
             </p>
           </div>
 
           {/* B. Typewriter headline */}
           <h1
             aria-label={PORTFOLIO_IDENTITY.typewriterHeadline}
-            className="min-h-[4.6em] sm:min-h-[3.5em] text-[clamp(1.75rem,3.6vw,3.35rem)] font-normal leading-[1.16] tracking-[-0.01em] text-white text-balance"
+            className="min-h-[4.2em] sm:min-h-[3.3em] text-[clamp(1.75rem,3.6vw,3.35rem)] font-normal leading-[1.16] tracking-[-0.01em] text-white text-balance"
           >
             <span aria-hidden="true">{displayedText}</span>
             {!isComplete && <span className="typewriter-cursor" aria-hidden="true" />}
           </h1>
 
-          <p className="mt-4 text-[14px] tracking-[0.01em] text-white/65 sm:text-[15px]">
-            {PORTFOLIO_IDENTITY.roleSummary}
+          <p className="mt-4 max-w-2xl text-[14px] leading-relaxed tracking-[0.01em] text-white/65 sm:text-[15px]">
+            {PORTFOLIO_IDENTITY.heroPositioningSummary}
           </p>
 
           {/* C. Animated CTA pills (~400ms after load, independent of typewriter completion) */}

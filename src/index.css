@@ -88,8 +88,8 @@ body {
 
 .stack-track {
   width: max-content;
-  min-width: 145%;
-  animation: stackPingPong 18s ease-in-out infinite alternate;
+  min-width: 115%;
+  animation: stackPingPong 26s ease-in-out infinite alternate;
   will-change: transform;
 }
 
