@@ -96,7 +96,7 @@ export const PORTFOLIO_IDENTITY = {
   heroVideoUrl:
     'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260826_041744_63efcd78-bf7d-4039-99e2-2461e8a61903.mp4',
   typewriterHeadline:
-    'I build professional websites, e\u2011commerce experiences, and digital solutions for businesses.',
+    'I design and develop modern websites and digital solutions that help businesses grow online.',
   heroPositioningSummary:
     'WordPress development & web design, e-commerce storefronts, technical SEO & GEO, website performance & security, hosting deployment, and custom web builds.',
 } as const;
