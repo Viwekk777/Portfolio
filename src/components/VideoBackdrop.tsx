@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react';
 import { PORTFOLIO_IDENTITY } from '../data/portfolioData';
-import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { useVideoScrub } from '../hooks/useVideoScrub';
 
 export function VideoBackdrop() {
-  const prefersReducedMotion = usePrefersReducedMotion();
   const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
       return false;
@@ -22,8 +20,6 @@ export function VideoBackdrop() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  const disableVideoMotion = prefersReducedMotion || isMobileViewport;
-
   const {
     videoRef,
     isReady,
@@ -33,7 +29,7 @@ export function VideoBackdrop() {
     handleError,
   } = useVideoScrub({
     sensitivity: 0.8,
-    disabled: disableVideoMotion,
+    disabled: isMobileViewport,
   });
 
   return (

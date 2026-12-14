@@ -25,7 +25,6 @@ export function Hero() {
     {
       speed: 34,
       delay: 500,
-      disabled: prefersReducedMotion,
     }
   );
 

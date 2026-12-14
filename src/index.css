@@ -102,23 +102,4 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .typewriter-cursor {
-    animation: none;
-  }
-  .hero-cta-enter {
-    opacity: 1;
-    animation: none;
-    transform: none;
-  }
-  .stack-viewport {
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
-  .stack-track {
-    width: 100%;
-    min-width: 0;
-    flex-wrap: wrap;
-    animation: none;
-    transform: none;
-  }
 }
