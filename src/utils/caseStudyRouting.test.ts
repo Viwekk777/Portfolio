@@ -62,7 +62,7 @@ test('all referenced profile and project image files exist under public/', () =>
 test('formats clean document titles for homepage and case studies', () => {
   const homeTitle = getDocumentTitleForView(null);
   assert.ok(!homeTitle.toLowerCase().includes('woocommerce'));
-  assert.ok(homeTitle.includes('WordPress Developer | Web Designer | SEO & GEO Specialist'));
+  assert.ok(homeTitle.includes('FullStack Developer | Wordpress | Web Designer | SEO & GEO'));
 
   const nova = findProjectBySlug('nova');
   const novaTitle = getDocumentTitleForView(nova);

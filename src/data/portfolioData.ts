@@ -92,7 +92,7 @@ export const PORTFOLIO_IDENTITY = {
   name: 'Bibek Lamsal',
   brand: 'bibeklamsal.tech',
   email: 'lamsalviwek@gmail.com',
-  roleSummary: 'WordPress Developer | Web Designer | SEO & GEO Specialist',
+  roleSummary: 'FullStack Developer | Wordpress | Web Designer | SEO & GEO',
   heroVideoUrl:
     'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260826_041744_63efcd78-bf7d-4039-99e2-2461e8a61903.mp4',
   typewriterHeadline:

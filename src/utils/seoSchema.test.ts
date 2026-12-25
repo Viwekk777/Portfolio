@@ -51,7 +51,7 @@ test('index.html embeds matching canonical, OpenGraph, and JSON-LD schema', () =
   assert.ok(html.includes('property="og:site_name" content="bibeklamsal.tech"'));
   assert.ok(html.includes('name="twitter:title"'));
   assert.ok(html.includes('type="application/ld+json"'));
-  assert.ok(html.includes('WordPress Developer | Web Designer | SEO & GEO Specialist'));
+  assert.ok(html.includes('FullStack Developer | Wordpress | Web Designer | SEO & GEO'));
   assert.ok(html.includes('3D Design &amp; Interactive Web Visuals') || html.includes('3D Design & Interactive Web Visuals'));
   assert.ok(html.includes('Hostinger'));
   assert.ok(html.includes('Cloudflare'));
