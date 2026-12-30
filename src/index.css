@@ -100,6 +100,14 @@ section[id] {
   background: linear-gradient(135deg, #263d68, #25294b 55%, #452f58);
 }
 
+.work-card--the-sk .work-card__visual {
+  background: linear-gradient(135deg, #3c2a4d, #202335 55%, #253c4a);
+}
+
+.work-card--jolie-wong .work-card__visual {
+  background: linear-gradient(135deg, #514033, #29273a 55%, #3b304a);
+}
+
 .work-card__image {
   width: 100%;
   height: 100%;

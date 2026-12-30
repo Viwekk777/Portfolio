@@ -69,6 +69,24 @@ export function WorkSection({ onOpenCaseStudy }: WorkSectionProps) {
       href: 'https://skillsphere.bibeklamsal.tech',
       linkLabel: 'View Live Demo',
     },
+    {
+      id: 'the-sk',
+      badge: 'Live Web Project',
+      title: 'The SK — Website',
+      goal: 'A live web project hosted on Vercel. Visit the site to explore the experience.',
+      tags: ['Vercel'],
+      href: 'https://thesk-p3z5-eenl7qzho-viwekk777.vercel.app/',
+      linkLabel: 'Visit The SK',
+    },
+    {
+      id: 'jolie-wong',
+      badge: 'Live Web Project',
+      title: 'Jolie Wong — Website',
+      goal: 'A live web project hosted on Vercel. Visit the site to explore the experience.',
+      tags: ['Vercel'],
+      href: 'https://jolie-wong-6xrruycm4-viwekk777.vercel.app/',
+      linkLabel: 'Visit Jolie Wong',
+    },
   ];
 
   return (
