@@ -62,9 +62,21 @@ test('all referenced profile and project image files exist under public/', () =>
 test('formats clean document titles for homepage and case studies', () => {
   const homeTitle = getDocumentTitleForView(null);
   assert.ok(!homeTitle.toLowerCase().includes('woocommerce'));
-  assert.ok(homeTitle.includes('FullStack Developer | Wordpress | Web Designer | SEO & GEO'));
+  assert.ok(homeTitle.includes('WordPress, PHP & JavaScript Developer'));
 
   const nova = findProjectBySlug('nova');
   const novaTitle = getDocumentTitleForView(nova);
-  assert.ok(novaTitle.includes('NOVA — Tech That Moves You Case Study'));
+  assert.ok(novaTitle.includes('NOVA — Gadgets that fit your world. Case Study'));
+});
+
+test('NepalStay case study identifies as custom PHP/MySQL without WordPress labeling', () => {
+  const nepalStay = findProjectBySlug('nepalstay');
+  assert.ok(nepalStay);
+  const caseStudyCopy = [
+    nepalStay.caseStudyIntro,
+    ...nepalStay.caseStudySections.flatMap((section) => section.paragraphs),
+  ].join(' ');
+  assert.match(caseStudyCopy, /OOP\/MVC PHP|custom PHP/i);
+  assert.match(caseStudyCopy, /MySQL/i);
+  assert.doesNotMatch(caseStudyCopy, /WordPress/i);
 });

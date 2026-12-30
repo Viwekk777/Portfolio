@@ -5,6 +5,7 @@ import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { ProjectCaseStudyPage } from './components/ProjectCaseStudyPage';
+import { ProcessSection } from './components/ProcessSection';
 import { ServicesSection } from './components/ServicesSection';
 import { TechStackSection } from './components/TechStackSection';
 import { VideoBackdrop } from './components/VideoBackdrop';
@@ -130,8 +131,8 @@ export default function App() {
             <TechStackSection />
             <WorkSection
               onOpenCaseStudy={handleOpenCaseStudy}
-              onInquireService={handleInquireService}
             />
+            <ProcessSection />
             <AboutSection
               onStartProject={() =>
                 handleInquireService(SERVICES_LIST[0].title)

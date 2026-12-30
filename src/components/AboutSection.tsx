@@ -4,94 +4,84 @@ interface AboutSectionProps {
   onStartProject: () => void;
 }
 
+const QUICK_FACTS = [
+  { label: 'Turnaround', value: '1–3 days (small pages & fixes) · 1–3 weeks (full sites & apps)' },
+  { label: 'Pricing', value: 'Fixed quote after brief' },
+  { label: 'Timezone & replies', value: 'Nepal (UTC+5:45) · Replies within 24h' },
+];
+
 export function AboutSection({ onStartProject }: AboutSectionProps) {
   return (
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative z-10 border-t border-white/10 bg-[#070709]/92 backdrop-blur-sm px-6 py-24 sm:px-10 lg:py-32"
+      className="relative z-10 border-t border-white/10 bg-[#070709]/92 px-6 py-20 backdrop-blur-sm sm:px-10 lg:py-28"
     >
-      <div className="mx-auto max-w-6xl">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-          <div className="lg:col-span-7 min-w-0">
-            <p className="text-xs tracking-wider text-white/55">About Me</p>
-            <h2
-              id="about-heading"
-              className="font-heading mt-3 text-[clamp(1.75rem,3vw,2.75rem)] leading-[1.18] tracking-[-0.01em] text-white text-balance"
-            >
-              An independent web developer focused on clarity, reliability, and search readiness.
-            </h2>
-
-            <div className="mt-7 space-y-4 text-[15px] leading-relaxed text-white/75">
-              <p>
-                I&apos;m {PORTFOLIO_IDENTITY.name}, a freelance web developer and designer working with businesses that need dependable websites, clean e-commerce experiences, and search-friendly foundations without agency overhead.
-              </p>
-              <p>
-                My focus is straightforward: build websites that communicate clearly, work smoothly on every screen size, load reliably, and give prospective customers an effortless way to buy or get in touch.
-              </p>
-              <p>
-                From custom WordPress and WooCommerce storefronts to Elementor redesigns, custom PHP and MySQL workflows, and technical SEO &amp; GEO optimization, I handle design and implementation directly with clear communication from start to handover.
-              </p>
-            </div>
-
-            <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.02] p-6">
-              <p className="text-xs tracking-wider text-white/55">
-                Working Approach &amp; Direct Contact
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-white/75">
-                Every project is handled directly—from initial planning and responsive layout design to WordPress, WooCommerce, or custom PHP implementation and SEO readiness—so nothing gets lost between handoffs.
-              </p>
-              <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-4 text-xs text-white/65">
-                <span>
-                  Website:{' '}
-                  <a
-                    href={`https://${PORTFOLIO_IDENTITY.brand}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-white/90 underline underline-offset-4 decoration-white/30 hover:decoration-white"
-                  >
-                    {PORTFOLIO_IDENTITY.brand}
-                  </a>
-                </span>
-                <span>
-                  Email:{' '}
-                  <a
-                    href={`mailto:${PORTFOLIO_IDENTITY.email}`}
-                    className="text-white/90 underline underline-offset-4 decoration-white/30 hover:decoration-white"
-                  >
-                    {PORTFOLIO_IDENTITY.email}
-                  </a>
-                </span>
-              </div>
-            </div>
-
-            <div className="mt-8">
-              <button
-                type="button"
-                onClick={onStartProject}
-                className="inline-flex min-h-[44px] items-center rounded-full bg-white px-6 py-2.5 text-sm font-medium text-[#070709] whitespace-nowrap shrink-0 transition-colors hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-white"
-              >
-                Discuss Your Website
-              </button>
-            </div>
+      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          <p className="text-xs tracking-wider text-white/55">About</p>
+          <h2 id="about-heading" className="font-heading mt-3 max-w-3xl text-[clamp(1.8rem,3vw,2.8rem)] leading-tight tracking-tight text-white text-balance">
+            One developer, two ways to build.
+          </h2>
+          <div className="mt-6 max-w-3xl space-y-4 text-[15px] leading-relaxed text-white/75">
+            <p>
+              I&apos;m {PORTFOLIO_IDENTITY.name}, an independent developer working
+              with small businesses, creators, and clients who need clean
+              hand-coded sites or WordPress websites. You work directly with me,
+              without agency handoffs.
+            </p>
+            <p>
+              My two tracks are hand-coded HTML, CSS, JavaScript, PHP, and MySQL;
+              and WordPress, WooCommerce, and Tutor LMS. We can choose the right
+              fit for your scope and how you want to manage the site.
+            </p>
           </div>
 
-          <div className="lg:col-span-5 min-w-0">
-            <figure className="mx-auto max-w-md overflow-hidden rounded-2xl border border-white/12 bg-[#0d0e13]">
-              <div className="aspect-[3/4] w-full overflow-hidden">
-                <img
-                  src={PROFILE_PHOTO.src}
-                  alt={PROFILE_PHOTO.alt}
-                  width={PROFILE_PHOTO.width}
-                  height={PROFILE_PHOTO.height}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover object-top"
-                />
+          <dl className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2">
+            {QUICK_FACTS.map((fact) => (
+              <div key={fact.label} className="bg-[#0b0c10] p-4 sm:p-5">
+                <dt className="text-xs text-white/50">{fact.label}</dt>
+                <dd className="mt-2 text-sm leading-relaxed text-white/85">{fact.value}</dd>
               </div>
-            </figure>
-          </div>
+            ))}
+            <div className="bg-[#0b0c10] p-4 sm:p-5">
+              <dt className="text-xs text-white/50">Profiles</dt>
+              <dd className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                <a
+                  href="https://github.com/Viwekk777"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white/85 underline decoration-white/30 underline-offset-4 hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  GitHub · Viwekk777
+                </a>
+                <span className="text-white/70">Freelancer · @bibekl8</span>
+              </dd>
+            </div>
+          </dl>
+          <button
+            type="button"
+            onClick={onStartProject}
+            className="mt-7 inline-flex min-h-11 items-center rounded-full bg-white px-5 py-2.5 text-sm font-medium text-[#070709] transition-colors hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            Start a Project
+          </button>
         </div>
+
+        <figure className="mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-white/12 bg-[#0d0e13] lg:col-span-4">
+          <img
+            src={PROFILE_PHOTO.src}
+            alt={PROFILE_PHOTO.alt}
+            width={PROFILE_PHOTO.width}
+            height={PROFILE_PHOTO.height}
+            loading="lazy"
+            decoding="async"
+            className="aspect-[3/4] w-full object-cover object-top"
+          />
+          <figcaption className="border-t border-white/10 px-4 py-3 text-xs text-white/55">
+            {PORTFOLIO_IDENTITY.name} · Nepal
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

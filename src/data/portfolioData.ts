@@ -46,6 +46,8 @@ export interface ServiceItem {
   description: string;
   includes: string[];
   honestNote?: string;
+  tags: string[];
+  featuredNote?: string;
 }
 
 export interface TechStackItem {
@@ -58,8 +60,7 @@ export interface TechStackItem {
 export interface TechStackCategory {
   id: TechCategoryId;
   title: string;
-  subtitle: string;
-  items: TechStackItem[];
+  items: string[];
 }
 
 export interface CaseStudySectionBlock {
@@ -92,19 +93,19 @@ export const PORTFOLIO_IDENTITY = {
   name: 'Bibek Lamsal',
   brand: 'bibeklamsal.tech',
   email: 'lamsalviwek@gmail.com',
-  roleSummary: 'FullStack Developer | Wordpress | Web Designer | SEO & GEO',
+  roleSummary: 'WordPress, PHP & JavaScript Developer',
   heroVideoUrl:
     'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260826_041744_63efcd78-bf7d-4039-99e2-2461e8a61903.mp4',
   typewriterHeadline:
-    'I design and develop modern websites and digital solutions that help businesses grow online.',
+    'I build fast, clean websites—hand-coded or on WordPress.',
   heroPositioningSummary:
-    'WordPress development & web design, e-commerce storefronts, technical SEO & GEO, website performance & security, hosting deployment, and custom web builds.',
+    'From simple HTML, CSS, JavaScript & PHP sites to WooCommerce stores, LMS platforms, and custom MySQL web apps—with basic SEO, speed, and security built in.',
 } as const;
 
 export const PROFILE_PHOTO: MediaAssetSpec = {
   id: 'profile-bibek',
   src: '/images/profile/profile_bibek.webp',
-  alt: 'Bibek Lamsal, freelance WordPress developer, web designer, and SEO & GEO specialist',
+  alt: 'Portrait of Bibek Lamsal',
   width: 717,
   height: 1280,
   label: 'Bibek Lamsal',
@@ -124,7 +125,7 @@ const NOVA_SCREENSHOTS: Record<
   homeDesktop: {
     id: 'nova-home-desktop',
     src: '/images/nova/nova_home_desktop.webp',
-    alt: 'NOVA desktop homepage showing hero headline Technology, Made to Fit Your World, over-ear headphones photography, and Shop Gadgets CTA',
+    alt: 'NOVA desktop homepage with the headline Gadgets that fit your world.',
     width: 1600,
     height: 919,
     label: 'NOVA Homepage — Desktop',
@@ -251,229 +252,115 @@ const NEPALSTAY_SCREENSHOTS: Record<
 
 export const SERVICES_LIST: ServiceItem[] = [
   {
-    id: 'wordpress',
+    id: 'business-sites',
     number: '01',
-    title: 'WordPress Website Development & Design',
+    title: 'Business, Portfolio & Local Websites',
     icon: 'wordpress',
-    clientNeed: 'For businesses, organizations, personal brands, and service providers',
-    headlineBenefit: 'Look credible online and manage pages without technical friction.',
+    clientNeed: 'For businesses, freelancers, cafes, restaurants, schools, clinics, and NGOs.',
+    headlineBenefit: 'Choose easy visual editing or a lean hand-coded site.',
     description:
-      'I design and build responsive WordPress websites tailored to your brand and business structure—combining clean visual design with maintainable WordPress implementation so your team can update content confidently.',
+      'Build with WordPress and Elementor for visual editing, or lightweight hand-coded HTML, CSS, and JavaScript for fast loading without plugin bloat.',
     includes: [
-      'Business and corporate websites',
-      'Focused landing pages built around clear calls to action',
-      'Portfolio websites and personal brand sites',
-      'Blog and structured content websites',
-      'Elementor-based website design and visual styling',
-      'Custom layouts, section styling, and theme customization',
+      'Business, freelancer, cafe, and restaurant websites',
+      'Landing pages, portfolios, blogs, and magazines',
+      'School, clinic, and NGO websites',
+      'WordPress & Elementor or hand-coded HTML, CSS & JavaScript',
     ],
+    tags: ['Business Sites', 'Portfolios', 'Cafes', 'Landing Pages', 'Blogs', 'Schools & NGOs'],
   },
   {
-    id: 'woocommerce',
+    id: 'ecommerce',
     number: '02',
-    title: 'E-commerce & WooCommerce Solutions',
+    title: 'E-Commerce & Catalog Websites',
     icon: 'woocommerce',
-    clientNeed: 'For businesses looking to establish and manage an online store',
-    headlineBenefit: 'Launch an organized storefront your customers can shop on any device.',
+    clientNeed: 'For shops that need online checkout or a searchable product directory.',
+    headlineBenefit: 'Organize products and make browsing and checkout straightforward.',
     description:
-      'Complete WooCommerce store setup and storefront design built to help businesses sell products online, manage inventory cleanly, and guide visitors smoothly from product discovery through checkout.',
+      'WooCommerce storefronts and filterable product catalogs or directories, with or without online checkout.',
     includes: [
-      'WooCommerce store installation and architecture',
-      'Product catalog, attributes, and category setup',
-      'Shopping cart and streamlined checkout configuration',
-      'Payment gateway integration for supported providers',
-      'Shipping zones, rates, and tax configuration',
-      'Product page layout and responsive storefront design',
-      'Custom store functionality and WooCommerce refinements',
+      'Categories, variable products, and variation swatches',
+      'Search and filtering with FiboSearch or Filter Everything',
+      'Wishlist, comparison, cart, checkout, and customer accounts',
     ],
+    tags: ['WooCommerce Stores', 'Product Catalogs', 'Directories'],
+    featuredNote: 'Featured build: NOVA',
   },
   {
-    id: 'seo-geo',
+    id: 'lms',
     number: '03',
-    title: 'SEO & GEO',
-    icon: 'seo-geo',
-    clientNeed: 'For websites needing stronger search foundations and AI-discovery clarity',
-    headlineBenefit: 'Make your pages clear, crawlable, and structured for search engines and AI systems.',
+    title: 'LMS & Course Websites',
+    icon: 'wordpress',
+    clientNeed: 'For instructors and organizations offering online courses or gated resources.',
+    headlineBenefit: 'Keep the course experience focused and practical.',
     description:
-      'Technical and on-page SEO paired with Generative Engine Optimization (GEO) structure—organizing content, metadata, schema markup, and crawl configuration so your site communicates clearly to both traditional search engines and AI-driven discovery.',
+      'Course storefronts and simple gated resource sites using Tutor LMS Free with WooCommerce, scoped to the features you need.',
     includes: [
-      'SEO-friendly page hierarchy and URL structure',
-      'Keyword research and page-level topic mapping',
-      'Meta titles, meta descriptions, and semantic headings',
-      'Internal linking structure and image alt/filename SEO',
-      'XML sitemap and robots.txt setup',
-      'Schema.org structured data foundations',
-      'Google Search Console setup and indexing monitoring',
-      'Entity and content clarity aligned for search and AI discovery (GEO)',
+      'Course catalogs and structured lessons or curriculum',
+      'Instructor pages and WooCommerce checkout',
+      'Simple gated resource areas',
     ],
-    honestNote:
-      'GEO focuses on content structure, factual clarity, and technical readiness—it supports visibility alongside strong SEO fundamentals rather than guaranteeing inclusion in AI search answers.',
+    tags: ['Course Platforms', 'Tutor LMS', 'Gated Resources'],
+    featuredNote: 'In progress: SkillSphere',
   },
   {
-    id: 'performance',
+    id: 'custom-builds',
     number: '04',
-    title: 'Website Performance Optimization',
-    icon: 'performance',
-    clientNeed: 'For websites feeling sluggish on mobile or scoring poorly in speed tests',
-    headlineBenefit: 'Reduce page weight, clean up script overhead, and measure real improvements.',
-    description:
-      'Practical front-end and WordPress performance optimization aimed at faster page loads, responsive interactions, and healthier Core Web Vitals—verified through structured testing rather than guesswork.',
-    includes: [
-      'Image compression, resizing, and lazy-loading setup',
-      'Page caching configuration and asset delivery tuning',
-      'CSS and JavaScript cleanup and minification',
-      'Reducing unnecessary plugin and third-party script bloat',
-      'Core Web Vitals layout-shift and loading improvements',
-      'Google PageSpeed Insights and Lighthouse benchmarking',
-      'Troubleshooting slow queries, heavy templates, or render blockers',
-    ],
-    honestNote:
-      'Every optimization pass should be tested and measured before and after using Google PageSpeed Insights and Lighthouse on your actual site.',
-  },
-  {
-    id: 'security',
-    number: '05',
-    title: 'Website Security & Protection',
-    icon: 'security',
-    clientNeed: 'For WordPress owners who want clean preventative protection and update hygiene',
-    headlineBenefit: 'Keep your WordPress installation updated, backed up, and sensibly hardened.',
-    description:
-      'Essential preventative security configuration and ongoing hygiene for WordPress sites—focused on proper HTTPS, sensible access protection, regular backups, and safe update routines.',
-    includes: [
-      'WordPress core security configuration and hardening basics',
-      'SSL/HTTPS setup and mixed-content cleanup',
-      'Safe plugin and theme update management',
-      'Automated backup scheduling and restore verification',
-      'Login protection, strong access rules, and user role hygiene',
-      'Common WordPress security warning troubleshooting',
-    ],
-    honestNote:
-      'Covers preventative WordPress hardening, HTTPS setup, and update hygiene—not penetration testing, advanced security auditing, or forensic malware removal.',
-  },
-  {
-    id: 'maintenance',
-    number: '06',
-    title: 'WordPress Maintenance, Recovery & Improvements',
-    icon: 'maintenance',
-    clientNeed: 'For businesses with an existing WordPress site that needs fixes or modernization',
-    headlineBenefit: 'Repair, update, or modernize your current site without paying for a full rebuild.',
-    description:
-      'Clients do not always need to start from zero. I step into existing WordPress and WooCommerce sites to diagnose errors, fix broken Elementor layouts, modernize outdated sections, and restore stability.',
-    includes: [
-      'Troubleshooting broken WordPress sites and white-screen errors',
-      'Resolving theme, PHP, and plugin compatibility conflicts',
-      'Backup configuration and reliable site restoration',
-      'Fixing responsive glitches and Elementor layout issues',
-      'Redesigning or modernizing outdated pages and sections',
-      'Adding new content blocks, forms, or store features',
-      'WooCommerce cart, product, or checkout troubleshooting',
-      'Routine site maintenance and post-update checks',
-    ],
-  },
-  {
-    id: 'hosting',
-    number: '07',
-    title: 'Hosting, Domain & Website Deployment',
-    icon: 'hosting',
-    clientNeed: 'For businesses going from owning a domain and hosting to a live website',
-    headlineBenefit: 'Take the technical friction out of DNS, migrations, SSL, and deployment.',
-    description:
-      'Hands-on setup, migration, and deployment assistance to help you get a domain, hosting environment, SSL certificate, and WordPress or custom-coded website properly connected and running live.',
-    includes: [
-      'Hosting account setup and PHP/database configuration',
-      'Domain connection and DNS record setup',
-      'SSL/HTTPS installation and redirect verification',
-      'Clean WordPress installation and initial configuration',
-      'Website migrations, file transfers, and MySQL database imports',
-      'Deploying custom-coded HTML, CSS, JS, and PHP sites',
-      'Troubleshooting broken deployments and path/config errors',
-      'Backup and recovery setup before and after migration',
-    ],
-    honestNote:
-      'Provides hands-on configuration, migration, and deployment on your hosting provider—I do not sell hosting plans or operate managed server infrastructure.',
-  },
-  {
-    id: 'custom-dev',
-    number: '08',
-    title: 'Custom Web Development',
+    title: 'HTML, CSS, JavaScript, PHP & MySQL Builds',
     icon: 'custom-dev',
-    clientNeed: 'For tailored functionality beyond off-the-shelf WordPress templates',
-    headlineBenefit: 'Build custom PHP & MySQL workflows alongside or independent of WordPress.',
+    clientNeed: 'For small code tasks and custom database-backed work—with no WordPress required.',
+    headlineBenefit: 'Get a focused fix, a simple website, or a custom PHP application.',
     description:
-      'Alongside WordPress development, I build custom web functionality and standalone server-side applications using Vanilla PHP, JavaScript, HTML5, CSS3, and MySQL when standard plugins cannot fit your workflow.',
+      'Support for straightforward hand-coded websites and scripts, as well as custom OOP/MVC PHP and MySQL applications.',
     includes: [
-      'Custom PHP web applications and server-side logic',
-      'Relational MySQL database schema and query implementation',
-      'Custom forms, inquiry workflows, and backend processing',
-      'Third-party API and service integrations',
-      'Dynamic JavaScript interfaces and responsive front-end code',
-      'Clean HTML5 and CSS3 semantic structure',
+      'Static HTML/CSS/JavaScript websites and responsive landing pages',
+      'Vanilla JavaScript interactions, calculators, and form validation',
+      'Simple PHP pages, contact handlers, scripts, and existing-site fixes',
+      'Custom OOP/MVC PHP & MySQL booking flows, CRUD/admin dashboards, and CSV/data importers',
     ],
+    tags: ['Static HTML/JS Sites', 'PHP Forms & Scripts', 'Booking Apps', 'Admin Dashboards', 'CSV/Data Tools'],
+    featuredNote: 'Featured builds: NepalStay & Transaction Importer',
   },
   {
-    id: 'design-3d',
-    number: '09',
-    title: '3D Design & Interactive Web Visuals',
-    icon: 'design-3d',
-    clientNeed: 'Supporting creative capability for brands seeking memorable visual depth',
-    headlineBenefit: 'Pair solid engineering with tasteful 3D scenes and interactive visual storytelling.',
+    id: 'tune-ups',
+    number: '05',
+    title: 'Basic SEO, Speed, Security & Quick Fixes',
+    icon: 'maintenance',
+    clientNeed: 'For WordPress and HTML/PHP sites that need a tune-up, repair, or ongoing care.',
+    headlineBenefit: 'Practical maintenance for existing sites, without assuming a full rebuild.',
     description:
-      'As a supporting creative capability alongside web development, I incorporate 3D scenes, bespoke visual assets, and interactive motion—like the backdrop on this portfolio—to help products and brand stories stand out without sacrificing usability.',
+      'Standalone setup and repairs across WordPress and hand-coded sites, with optional monthly care.',
     includes: [
-      'Interactive 3D backgrounds and scroll-linked visuals',
-      'Custom 3D visual assets and product presentation scenes',
-      'Motion-safe interactive highlights with clean fallbacks',
-      'Creative visual enhancements tailored to brand storytelling',
+      'Rank Math on-page SEO plus Search Console and sitemap setup',
+      'Mobile speed cleanup, SSL/security hygiene, and UpdraftPlus scheduled backups',
+      'Hosting/domain migrations and Cloudflare DNS setup',
+      'FluentSMTP and SPF/DKIM/DMARC email deliverability fixes',
+      'Elementor/mobile layout and HTML/CSS/JS/PHP bug fixes',
+      'Bulk product/content uploads and optional monthly care',
     ],
-    honestNote:
-      'Offered as a supporting creative enhancement paired with practical web engineering, performance, and usability.',
+    tags: ['On-Page SEO', 'Speed & Security', 'Migrations', 'SMTP & Form Fixes', 'Bug Fixes', 'Monthly Care'],
   },
 ];
 
 export const TECH_STACK_CATEGORIES: TechStackCategory[] = [
   {
     id: 'development',
-    title: 'Development Technologies',
-    subtitle: 'Core CMS platforms, styling languages, and server-side technologies used to build websites and applications.',
+    title: 'Languages & Database',
+    items: ['HTML5', 'CSS3', 'JavaScript', 'PHP (OOP/MVC)', 'MySQL'],
+  },
+  {
+    id: 'design-capabilities',
+    title: 'WordPress & Storefronts',
     items: [
-      { id: 'wordpress', name: 'WordPress', role: 'CMS & Site Architecture', icon: 'wordpress' },
-      { id: 'woocommerce', name: 'WooCommerce', role: 'E-Commerce Storefronts', icon: 'woocommerce' },
-      { id: 'elementor', name: 'Elementor', role: 'Visual Page Building', icon: 'elementor' },
-      { id: 'php', name: 'PHP', role: 'Server-Side Logic', icon: 'php' },
-      { id: 'mysql', name: 'MySQL', role: 'Relational Databases', icon: 'mysql' },
-      { id: 'html5', name: 'HTML5', role: 'Semantic Markup', icon: 'html5' },
-      { id: 'css3', name: 'CSS3', role: 'Responsive Layout & Styling', icon: 'css3' },
-      { id: 'javascript', name: 'JavaScript', role: 'Interactive Front-End', icon: 'javascript' },
+      'WordPress', 'WooCommerce', 'Elementor', 'Astra', 'Tutor LMS', 'Rank Math',
+      'Fluent Forms', 'FluentSMTP', 'UpdraftPlus', 'FiboSearch', 'Filter Everything',
     ],
   },
   {
     id: 'seo-performance',
-    title: 'SEO & Performance Tools',
-    subtitle: 'Diagnostics, search indexing, and optimization platforms used to audit and measure real site quality.',
+    title: 'Launch & Performance',
     items: [
-      { id: 'rankmath', name: 'Rank Math SEO', role: 'On-Page & Schema Config', icon: 'rankmath' },
-      { id: 'gsc', name: 'Google Search Console', role: 'Indexing & Search Diagnostics', icon: 'search-console' },
-      { id: 'psi', name: 'Google PageSpeed Insights', role: 'Core Web Vitals Measurement', icon: 'pagespeed' },
-      { id: 'lighthouse', name: 'Google Lighthouse', role: 'Performance & Accessibility Audits', icon: 'lighthouse' },
-    ],
-  },
-  {
-    id: 'hosting-deployment',
-    title: 'Hosting & Deployment',
-    subtitle: 'Globally trusted platforms for hosting, edge DNS/CDN security, and automated deployment workflows.',
-    items: [
-      { id: 'hostinger', name: 'Hostinger', role: 'Managed Web Hosting', icon: 'hostinger' },
-      { id: 'cloudflare', name: 'Cloudflare', role: 'DNS, CDN & Edge Security', icon: 'cloudflare' },
-      { id: 'github-actions', name: 'GitHub Actions', role: 'Automated Deployment Workflows', icon: 'github-actions' },
-    ],
-  },
-  {
-    id: 'design-capabilities',
-    title: 'Design Capabilities',
-    subtitle: 'Visual design disciplines applied across layout hierarchy, responsive interfaces, and interactive scenes.',
-    items: [
-      { id: 'web-design', name: 'Web Design', role: 'Responsive UI & Layout Systems', icon: 'web-design' },
-      { id: '3d-design', name: '3D Design', role: 'Interactive Visuals & Scenes', icon: 'design-3d' },
+      'Cloudflare', 'GitHub Pages', 'GitHub Actions', 'Google Search Console',
+      'PageSpeed Insights', 'Lighthouse',
     ],
   },
 ];
@@ -491,37 +378,33 @@ export const CORE_STACK_KEYWORDS: string[] = [
   'Google Search Console',
   'Google PageSpeed Insights',
   'Google Lighthouse',
-  'Hostinger',
   'Cloudflare',
   'GitHub Actions',
   'Web Design',
-  '3D Design',
-  'Technical SEO',
-  'Generative Engine Optimization (GEO)',
 ];
 
 export const SELECTED_PROJECTS: PortfolioProject[] = [
   {
     id: 'nova',
     title: 'NOVA',
-    subtitle: 'Tech That Moves You',
-    projectTypeLabel: 'WordPress & WooCommerce E-Commerce Demo',
+    subtitle: 'Gadgets that fit your world.',
+    projectTypeLabel: 'Showcase Build · WordPress & WooCommerce',
     category: 'WordPress · WooCommerce · Elementor',
     serviceMatch: 'E-commerce & WooCommerce Solutions',
     summary:
-      'A WordPress and WooCommerce e-commerce storefront demo presenting modern tech products with structured category browsing, responsive product pages, cart and checkout flows, customer account access, and Rank Math SEO foundations.',
+      'Showcase Build: a WordPress and WooCommerce storefront with structured category browsing, variable products, responsive product/cart/checkout flows, customer accounts, and Rank Math foundations.',
     stack: ['WordPress', 'WooCommerce', 'Elementor', 'CSS3', 'Rank Math SEO'],
     liveUrl: 'https://nova.bibeklamsal.tech',
     liveLabel: 'nova.bibeklamsal.tech',
     previewImage: NOVA_SCREENSHOTS.homeDesktop,
     caseStudyIntro:
-      'NOVA is an e-commerce storefront portfolio project built on WordPress, Elementor, and WooCommerce to demonstrate how a modern tech-product store can balance clean visual presentation, clear product discovery, responsive shopping workflows, and search-ready structure.',
+      'NOVA is a Showcase Build for a WordPress, Elementor, and WooCommerce tech storefront, demonstrating product discovery, responsive shopping workflows, and search-ready structure.',
     caseStudySections: [
       {
         number: '01',
         title: 'Project Overview & Concept',
         paragraphs: [
-          'NOVA (“Tech That Moves You”) is a WordPress and WooCommerce demonstration storefront created to showcase an end-to-end online retail experience—covering homepage merchandising, category browsing, product presentation, shopping cart behavior, checkout structure, and customer account login.',
+          'NOVA (“Gadgets that fit your world.”) is a WordPress and WooCommerce Showcase Build covering homepage merchandising, category browsing, product presentation, cart and checkout structure, and customer account login.',
           'Rather than presenting disconnected static mockups, the goal was to build a live, browsable WooCommerce storefront at nova.bibeklamsal.tech with real product structure, responsive layouts, and search foundations.',
         ],
       },
@@ -580,7 +463,7 @@ export const SELECTED_PROJECTS: PortfolioProject[] = [
           'Configured WooCommerce cart and checkout templates so customers can review added products, update quantities, apply coupons, inspect shipping totals, and complete billing details alongside PayPal, credit/debit card, Apple Pay, and Google Pay UI options.',
         ],
         honestNote:
-          'NOVA is a portfolio e-commerce demo storefront; live commercial payment transactions are not active for real purchases.',
+          'NOVA is a Showcase Build storefront; live commercial payment transactions are not active for real purchases.',
         screenshots: [NOVA_SCREENSHOTS.cartDesktop, NOVA_SCREENSHOTS.checkoutDesktop],
       },
       {
@@ -656,7 +539,7 @@ export const SELECTED_PROJECTS: PortfolioProject[] = [
     id: 'nepalstay',
     title: 'NepalStay',
     subtitle: 'Custom Hotel Booking Platform',
-    projectTypeLabel: 'Custom PHP & MySQL Web Application',
+    projectTypeLabel: 'Showcase Build · Pure PHP, JavaScript & MySQL',
     category: 'PHP · MySQL · HTML5 · CSS3 · JavaScript',
     serviceMatch: 'Custom Web Development',
     summary:
@@ -672,7 +555,7 @@ export const SELECTED_PROJECTS: PortfolioProject[] = [
         number: '01',
         title: 'Project Overview & Purpose',
         paragraphs: [
-          'NepalStay was built as a focused hospitality and hotel-booking web application showcasing how custom PHP and MySQL code can drive property presentation, Pokhara room listings, and reservation workflows without relying on WordPress plugins.',
+          'NepalStay was built as a focused hospitality and hotel-booking web application showcasing how custom PHP and MySQL code can drive property presentation, Pokhara room listings, and reservation workflows.',
         ],
       },
       {

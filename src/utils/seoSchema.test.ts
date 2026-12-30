@@ -22,6 +22,10 @@ test('SEO title and meta description follow recommended search snippet lengths',
 
 test('Structured JSON-LD graph stays aligned with portfolio services and projects', () => {
   const schema = buildPortfolioJsonLd();
+  const personNode = schema['@graph'][0] as {
+    jobTitle: string;
+    sameAs: string[];
+  };
   const serviceNode = schema['@graph'][1] as {
     hasOfferCatalog: { itemListElement: Array<{ itemOffered: { name: string } }> };
   };
@@ -29,7 +33,9 @@ test('Structured JSON-LD graph stays aligned with portfolio services and project
     itemListElement: Array<{ item: { url: string } }>;
   };
 
-  assert.equal(SERVICES_LIST.length, 9);
+  assert.equal(SERVICES_LIST.length, 5);
+  assert.equal(personNode.jobTitle, 'WordPress, PHP & JavaScript Developer');
+  assert.deepEqual(personNode.sameAs, ['https://github.com/Viwekk777']);
   assert.equal(
     serviceNode.hasOfferCatalog.itemListElement.length,
     SERVICES_LIST.length
@@ -51,9 +57,8 @@ test('index.html embeds matching canonical, OpenGraph, and JSON-LD schema', () =
   assert.ok(html.includes('property="og:site_name" content="bibeklamsal.tech"'));
   assert.ok(html.includes('name="twitter:title"'));
   assert.ok(html.includes('type="application/ld+json"'));
-  assert.ok(html.includes('FullStack Developer | Wordpress | Web Designer | SEO & GEO'));
-  assert.ok(html.includes('3D Design &amp; Interactive Web Visuals') || html.includes('3D Design & Interactive Web Visuals'));
-  assert.ok(html.includes('Hostinger'));
-  assert.ok(html.includes('Cloudflare'));
-  assert.ok(!html.includes('InfinityFree'));
+  assert.ok(html.includes('WordPress, PHP &amp; JavaScript Developer'));
+  assert.ok(html.includes('https://github.com/Viwekk777'));
+  assert.ok(!html.includes('GEO Specialist'));
+  assert.ok(!html.includes('3D Design'));
 });

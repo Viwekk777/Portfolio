@@ -1,110 +1,66 @@
-import { useState } from 'react';
-import { Check, Copy } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { PORTFOLIO_IDENTITY } from '../data/portfolioData';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
-import { useTypewriter } from '../hooks/useTypewriter';
-
-interface HeroCta {
-  label: string;
-  href: string;
-}
-
-const HERO_CTAS: HeroCta[] = [
-  { label: 'Explore Services', href: '#services' },
-  { label: 'View My Work', href: '#work' },
-  { label: 'About Me', href: '#about' },
-  { label: "Let's Work Together", href: '#contact' },
-];
 
 export function Hero() {
   const prefersReducedMotion = usePrefersReducedMotion();
-  const [emailCopied, setEmailCopied] = useState(false);
-
-  const { displayedText, isComplete } = useTypewriter(
-    PORTFOLIO_IDENTITY.typewriterHeadline,
-    {
-      speed: 34,
-      delay: 500,
-    }
-  );
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(PORTFOLIO_IDENTITY.email);
-      setEmailCopied(true);
-      setTimeout(() => setEmailCopied(false), 2200);
-    } catch {
-      window.location.href = `mailto:${PORTFOLIO_IDENTITY.email}`;
-    }
-  };
 
   const scrollToSection = (href: string) => {
-    const el = document.querySelector(href);
-    if (el) {
-      el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-    }
+    document.querySelector(href)?.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
   };
 
   return (
     <section
       id="hero"
-      aria-label="Introduction"
-      className="relative z-10 flex min-h-[100svh] flex-col justify-end md:justify-center px-6 pt-28 pb-14 sm:px-10 md:py-24"
+      aria-labelledby="hero-heading"
+      className="relative z-10 flex min-h-[88svh] flex-col justify-center px-6 pb-16 pt-32 sm:px-10 lg:min-h-[92svh]"
     >
       <div className="mx-auto w-full max-w-6xl">
-        <div className="max-w-3xl">
-          {/* A. Blurred introductory label (4px backdrop blur) */}
-          <div className="mb-7 inline-block rounded-lg border border-white/10 bg-black/30 px-4 py-2.5 backdrop-blur-[4px]">
-            <p className="text-[14px] leading-relaxed text-white/90 sm:text-[15px]">
-              Hello, I&apos;m {PORTFOLIO_IDENTITY.name},
-              <br />
-              {PORTFOLIO_IDENTITY.roleSummary}
-            </p>
-          </div>
-
-          {/* B. Typewriter headline */}
-          <h1
-            aria-label={PORTFOLIO_IDENTITY.typewriterHeadline}
-            className="min-h-[4.2em] sm:min-h-[3.3em] text-[clamp(1.75rem,3.6vw,3.35rem)] font-normal leading-[1.16] tracking-[-0.01em] text-white text-balance"
-          >
-            <span aria-hidden="true">{displayedText}</span>
-            {!isComplete && <span className="typewriter-cursor" aria-hidden="true" />}
-          </h1>
-
-          <p className="mt-4 max-w-2xl text-[14px] leading-relaxed tracking-[0.01em] text-white/65 sm:text-[15px]">
-            {PORTFOLIO_IDENTITY.heroPositioningSummary}
+        <div className="max-w-4xl">
+          <p className="mb-6 inline-flex rounded-full border border-white/15 bg-black/30 px-4 py-2 text-xs tracking-wide text-white/80 backdrop-blur-sm sm:text-sm">
+            {PORTFOLIO_IDENTITY.roleSummary}
           </p>
-
-          {/* C. Animated CTA pills (~400ms after load, independent of typewriter completion) */}
-          <div className="hero-cta-enter mt-9 flex flex-wrap items-center gap-3">
-            {HERO_CTAS.map((cta) => (
-              <a
-                key={cta.href}
-                href={cta.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection(cta.href);
-                }}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-white px-5 py-2.5 text-[14px] font-medium text-[#070709] whitespace-nowrap shrink-0 transition-all duration-200 hover:bg-neutral-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                {cta.label}
-              </a>
-            ))}
-
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              aria-label={`Copy email address ${PORTFOLIO_IDENTITY.email}`}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/25 bg-black/35 px-5 py-2.5 text-[14px] text-white backdrop-blur-[4px] whitespace-nowrap shrink-0 transition-all duration-200 hover:border-white/60 hover:bg-black/55 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          <h1
+            id="hero-heading"
+            className="font-heading max-w-4xl text-[clamp(2.5rem,6.5vw,5.5rem)] leading-[1.04] tracking-[-0.045em] text-white text-balance"
+          >
+            I build fast, clean websites—hand-coded or on WordPress.
+          </h1>
+          <p className="mt-6 max-w-3xl text-base leading-relaxed text-white/75 sm:text-lg">
+            From simple HTML, CSS, JavaScript &amp; PHP sites to WooCommerce
+            stores, LMS platforms, and custom MySQL web apps—with basic SEO,
+            speed, and security built in.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a
+              href="#contact"
+              onClick={(event) => {
+                event.preventDefault();
+                scrollToSection('#contact');
+              }}
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-[#070709] transition-colors hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              <span>{emailCopied ? 'Copied to clipboard' : PORTFOLIO_IDENTITY.email}</span>
-              {emailCopied ? (
-                <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-              ) : (
-                <Copy className="h-3.5 w-3.5 text-white/75" aria-hidden="true" />
-              )}
-            </button>
+              Start a Project
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href="#work"
+              onClick={(event) => {
+                event.preventDefault();
+                scrollToSection('#work');
+              }}
+              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm text-white transition-colors hover:border-white/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              View My Work
+              <ArrowDown className="h-4 w-4" aria-hidden="true" />
+            </a>
           </div>
+          <p className="mt-8 text-xs text-white/55">
+            Based in Nepal (UTC+5:45) · Working with local &amp; international
+            clients · Replies within 24 hours
+          </p>
         </div>
       </div>
     </section>

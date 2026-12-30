@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react';
-import { Check, Copy } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { PORTFOLIO_IDENTITY } from '../data/portfolioData';
 
 interface NavbarProps {
@@ -8,8 +7,8 @@ interface NavbarProps {
 
 const NAV_ITEMS = [
   { label: 'Services', href: '#services' },
-  { label: 'Stack', href: '#stack' },
   { label: 'Work', href: '#work' },
+  { label: 'Process', href: '#process' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -17,7 +16,7 @@ const NAV_ITEMS = [
 export function Navbar({ onNavigateSection }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [copiedInMenu, setCopiedInMenu] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -32,10 +31,30 @@ export function Navbar({ onNavigateSection }: NavbarProps) {
     if (!mobileOpen) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    document
+      .querySelector<HTMLElement>('#mobile-nav-overlay a[href]')
+      ?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMobileOpen(false);
+        menuButtonRef.current?.focus();
+      }
+      if (event.key === 'Tab') {
+        const overlay = document.getElementById('mobile-nav-overlay');
+        const focusable = overlay?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled])'
+        );
+        if (!focusable?.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -47,18 +66,9 @@ export function Navbar({ onNavigateSection }: NavbarProps) {
   }, [mobileOpen]);
 
   const handleLinkClick = (href: string) => {
+    if (mobileOpen) menuButtonRef.current?.focus();
     setMobileOpen(false);
     onNavigateSection(href);
-  };
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(PORTFOLIO_IDENTITY.email);
-      setCopiedInMenu(true);
-      setTimeout(() => setCopiedInMenu(false), 2200);
-    } catch {
-      // Fallback if clipboard API is unavailable
-    }
   };
 
   return (
@@ -111,18 +121,19 @@ export function Navbar({ onNavigateSection }: NavbarProps) {
                 e.preventDefault();
                 handleLinkClick('#contact');
               }}
-              className="hidden md:inline-block text-[14px] font-medium text-white underline underline-offset-4 decoration-white/60 transition-colors duration-200 hover:decoration-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="hidden md:inline-flex min-h-10 items-center rounded-full bg-white px-4 py-2 text-sm font-medium text-[#070709] transition-colors duration-200 hover:bg-neutral-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              Let&apos;s talk
+              Start a Project
             </a>
 
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-overlay"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="md:hidden relative flex h-11 w-11 items-center justify-center rounded-full text-white focus-visible:outline-2 focus-visible:outline-white"
+              className="md:hidden relative flex h-11 w-11 items-center justify-center rounded-full text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <span className="sr-only">
                 {mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -153,6 +164,9 @@ export function Navbar({ onNavigateSection }: NavbarProps) {
       <div
         id="mobile-nav-overlay"
         aria-hidden={!mobileOpen}
+        aria-modal={mobileOpen ? 'true' : undefined}
+        role="dialog"
+        aria-label="Mobile navigation menu"
         className={`fixed inset-0 z-40 md:hidden bg-[#070709]/95 backdrop-blur-md transition-opacity duration-300 ${
           mobileOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
@@ -182,27 +196,13 @@ export function Navbar({ onNavigateSection }: NavbarProps) {
               }}
               className="mt-2 inline-flex w-fit items-center rounded-full bg-white px-6 py-3 text-sm font-medium text-[#070709]"
             >
-              Let&apos;s talk
+              Start a Project
             </a>
           </nav>
 
-          <div className="border-t border-white/10 pt-6">
-            <p className="text-xs text-white/55 mb-3">Direct Inquiry</p>
-            <button
-              type="button"
-              tabIndex={mobileOpen ? 0 : -1}
-              onClick={handleCopyEmail}
-              className="inline-flex items-center gap-2.5 rounded-full border border-white/25 px-4 py-2.5 text-sm text-white hover:border-white/50"
-            >
-              <span>{PORTFOLIO_IDENTITY.email}</span>
-              {copiedInMenu ? (
-                <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-              ) : (
-                <Copy className="h-3.5 w-3.5 text-white/70" aria-hidden="true" />
-              )}
-              {copiedInMenu && <span className="text-xs text-emerald-400">Copied</span>}
-            </button>
-          </div>
+          <p className="border-t border-white/10 pt-6 text-sm text-white/55">
+            Based in Nepal · UTC+5:45
+          </p>
         </div>
       </div>
     </>

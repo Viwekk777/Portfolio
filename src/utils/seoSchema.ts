@@ -6,9 +6,9 @@ import {
 } from '../data/portfolioData';
 
 export const SEO_CONFIG = {
-  title: 'Bibek Lamsal — WordPress, Web Design & SEO Specialist',
+  title: 'Bibek Lamsal — WordPress, PHP & JavaScript Developer',
   description:
-    'Bibek Lamsal builds WordPress websites, WooCommerce stores, SEO & GEO foundations, performance & security improvements, and custom PHP apps.',
+    'Bibek Lamsal builds hand-coded HTML, CSS, JavaScript, PHP/MySQL websites and WordPress, WooCommerce, and Tutor LMS projects.',
   canonicalUrl: 'https://bibeklamsal.tech/',
   ogImagePath: '/images/nova/nova_home_desktop.webp',
 } as const;
@@ -25,6 +25,7 @@ export function buildPortfolioJsonLd() {
         email: `mailto:${PORTFOLIO_IDENTITY.email}`,
         jobTitle: PORTFOLIO_IDENTITY.roleSummary,
         knowsAbout: CORE_STACK_KEYWORDS,
+        sameAs: ['https://github.com/Viwekk777'],
       },
       {
         '@type': 'ProfessionalService',
@@ -34,7 +35,7 @@ export function buildPortfolioJsonLd() {
         email: PORTFOLIO_IDENTITY.email,
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
-          name: 'Web Development, Design & SEO Services',
+          name: 'Web Development Services',
           itemListElement: SERVICES_LIST.map((service) => ({
             '@type': 'Offer',
             itemOffered: {

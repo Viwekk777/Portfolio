@@ -1,46 +1,30 @@
-import { TECH_STACK_CATEGORIES, TechStackItem } from '../data/portfolioData';
-import { TechBrandIcon } from './TechBrandIcons';
+import { TECH_STACK_CATEGORIES } from '../data/portfolioData';
 
 export function TechStackSection() {
-  const allItems: TechStackItem[] = TECH_STACK_CATEGORIES.flatMap(
-    (category) => category.items
-  );
-
   return (
     <section
       id="stack"
-      aria-label="Technology stack and tools"
-      className="relative z-10 border-t border-white/10 bg-[#070709]/92 backdrop-blur-sm px-6 py-10 sm:px-10 sm:py-12"
+      aria-labelledby="stack-heading"
+      className="relative z-10 border-t border-white/10 bg-[#070709]/92 px-6 py-12 sm:px-10"
     >
       <div className="mx-auto max-w-6xl">
-        <div
-          className="stack-viewport w-full overflow-hidden py-2"
-          aria-label="Rotating technology stack and capabilities"
-        >
-          <ul className="stack-track flex items-center gap-7 sm:gap-10">
-            {allItems.map((item, index) => (
-              <li
-                key={item.id}
-                className="flex items-center gap-7 sm:gap-10 whitespace-nowrap shrink-0"
-              >
-                <div className="flex items-center gap-3">
-                  <TechBrandIcon
-                    icon={item.icon}
-                    className="h-5 w-5 shrink-0 sm:h-6 sm:w-6"
-                  />
-                  <span className="font-heading text-xl tracking-[-0.01em] text-white/90 sm:text-2xl">
-                    {item.name}
+        <h2 id="stack-heading" className="font-heading text-lg text-white">
+          Tools I Use
+        </h2>
+        <dl className="mt-5 divide-y divide-white/10">
+          {TECH_STACK_CATEGORIES.map((category) => (
+            <div key={category.id} className="grid gap-3 py-4 sm:grid-cols-[13rem_1fr] sm:items-start">
+              <dt className="pt-1 text-xs font-medium text-white/55">{category.title}</dt>
+              <dd className="flex flex-wrap gap-2">
+                {category.items.map((item) => (
+                  <span key={item} className="rounded-full border border-white/12 bg-white/[0.025] px-3 py-1.5 text-xs text-white/75">
+                    {item}
                   </span>
-                </div>
-                {index < allItems.length - 1 && (
-                  <span className="text-sm text-white/30" aria-hidden="true">
-                    ·
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

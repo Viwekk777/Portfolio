@@ -33,18 +33,18 @@ export function Footer({ onNavigateSection }: FooterProps) {
             Services
           </a>
           <a
-            href="#stack"
-            onClick={(e) => handleNav(e, '#stack')}
-            className="hover:text-white transition-colors"
-          >
-            Stack
-          </a>
-          <a
             href="#work"
             onClick={(e) => handleNav(e, '#work')}
             className="hover:text-white transition-colors"
           >
             Work
+          </a>
+          <a
+            href="#process"
+            onClick={(e) => handleNav(e, '#process')}
+            className="hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            Process
           </a>
           <a
             href="#about"
